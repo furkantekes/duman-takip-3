@@ -1,0 +1,84 @@
+DUMAN TAKIP — ÜCRETSİZ ARAYÜZ DEMOSU (v0.1)
+==========================================
+Gerçek devreyi beklemeden uygulama ekranını denemeniz içindir.
+npm, Flutter, Xcode, API anahtarı veya ücretli servis gerektirmez.
+
+1) BİLGİSAYARDA HEMEN DENEYİN
+ZIP dosyasını bir klasöre çıkarın.
+index.html dosyasına çift tıklayın; Chrome, Edge veya Safari ile açın.
+"Normal durum", "Dumanı simüle et" ve "Bağlantıyı kes" düğmelerini deneyin.
+Diğer dosyaları silmeyin; yayımlama aşamasında gerekir.
+
+2) ÜCRETSİZ YAYIMLAYIN (GITHUB PAGES)
+GitHub hesabınıza giriş yapın. Hesabınız yoksa ücretsiz hesap açın.
+New repository ile "duman-takip" adlı bir depo oluşturun.
+Görünürlük: Public. "Add README" / README ekleme seçeneğini açın.
+Create repository düğmesine basın.
+
+Depoda Add file > Upload files seçin.
+ZIP'in kendisini veya üst klasörü değil, içindeki dosyaları yükleyin.
+index.html, manifest.webmanifest, sw.js ve üç PNG dosyası aynı düzeyde olsun.
+BASLA.txt dosyasını yüklemek isteğe bağlıdır.
+Değişiklikleri doğrudan main dalına kaydedin (Commit changes).
+
+Settings > Pages:
+  Source: Deploy from a branch
+  Branch: main
+  Folder: / (root)
+  Save
+
+Yayınlama tamamlandığında Pages bölümündeki Visit site ile sitenizi açın.
+Hata varsa Actions bölümündeki yayınlama sonucuna bakın.
+404 hatasında index.html dosyasının üst klasör içinde değil depo kökünde
+olduğunu ve Pages için doğru dalı seçtiğinizi kontrol edin.
+
+Depo ve web sitesi herkese açıktır.
+Wi-Fi şifresi, özel veri, API anahtarı veya cihaz erişim bilgisi eklemeyin.
+
+3) IPHONE'A EKLEYİN
+Yayımlanan site adresini iPhone'da Safari ile açın.
+Paylaş > Ana Ekrana Ekle > Ekle.
+Paylaş düğmesi menü içindeyse önce sayfa menüsünü açın.
+"Web Uygulaması Olarak Aç" seçeneği varsa açık bırakın.
+Ana ekrandaki Duman Takip simgesine dokunarak açın.
+Telefondaki ZIP dosyasını açmak bu yayımlama adımının yerine geçmez.
+
+4) BU SÜRÜMÜN SINIRLARI
+- Bütün ölçümler elle seçilmiş kurgusal örneklerdir.
+- Gösterilen değerler alarm eşiği veya sensör kalibrasyonu değildir.
+- Uyarı durumu sayılardan hesaplanmaz; basılan düğme ile belirlenir.
+- Gaz direnci tek başına bir gaz adı veya duman sınıfı olarak yorumlanmaz.
+- Sharp alanındaki örnek mV değeri partikül konsantrasyonu değildir.
+- Gerçek ESP32 bağlantısı, veritabanı ve sınıflandırma modeli yoktur.
+- Uygulama kapalıyken veya telefon kilitliyken bildirim göndermez.
+- Deneme geçmişi yalnızca mevcut sayfa oturumunda saklanır.
+- Yenilemede senaryolar sıfırlanır; eski değerler güncelmiş gibi yüklenmez.
+- Gerçek yangın alarmı değildir. Can güvenliği amacıyla kullanılmaz.
+
+DOSYALAR
+index.html             Ekran, stil ve demo davranışları.
+manifest.webmanifest   Ana ekran adı, simgeler ve uygulama görünümü.
+sw.js                  Sadece arayüz dosyaları için çevrimdışı önbellek.
+icon-192.png           Uygulama simgesi.
+icon-512.png           Uygulama simgesi.
+apple-touch-icon.png   iPhone ana ekran simgesi.
+BASLA.txt              Bu kılavuz.
+
+GELİŞTİRME NOTU
+Gerçek veri bağlantısı ayrı bir sonraki iştir. Demo senaryolarını gerçek
+alarm mantığı olarak kullanmayın. Veri sözleşmesi, kimlik doğrulama,
+zaman damgası, bayat veri denetimi ve bildirim sunucusu ayrıca tasarlanmalı.
+sw.js yalnızca listelenmiş sabit dosyaları önbelleğe alır; API verisini değil.
+
+Bu paket için ücretli hizmet bağlantısı veya dışarıdan yüklenen kütüphane yoktur.
+Gelecekteki veri ve bildirim altyapısının sınırsız ücretsiz olacağı söylenemez.
+
+RESMİ KILAVUZLAR
+GitHub Pages ücretsiz kullanım / yayınlama:
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+GitHub dosya yükleme:
+https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+
+Apple: Safari'de web sitesini uygulamaya dönüştürme:
+https://support.apple.com/tr-tr/guide/iphone/iphea86e5236/ios

@@ -1,0 +1,26 @@
+GERCEK VERI ICIN SONRAKI ASAMA
+============================
+Bu dosya mimari oneridir; bu sunucu/firmware bu ZIP'in icinde YOKTUR.
+
+ESP32 -> kimlik dogrulamali HTTPS veri sunucusu -> durum veritabani
+Telefon -> ilgili bolgenin salt okunur son durumu
+Alarm olayi -> guvenilir sunucu -> OneSignal -> abone telefonlar
+
+GitHub Pages yalnizca statik HTML/CSS/JavaScript sunar; sensor olcumlerini
+alan ve saklayan sunucunun yerine gecmez.
+
+Sunucu icin temel kurallar:
+- Her cihaz sadece kendine ait bolgeye yazabilmeli.
+- Bolge, cihaz kimligi, gercek olcum zamani ve veri kaynagi birlikte tutulmali.
+- Test/simulasyon verisi gercek sensor verisinden acikca ayrilmali.
+- Eski olcum veya kesilen baglanti 'duman yok' olarak gosterilmemeli.
+- Telefonlar ayni bolge icin ayni merkezi kaydi okumali.
+- Alarm turu bilinmese bile algilama uyarisi engellenmemeli.
+- Her olcumde tekrar bildirim gonderilmemeli; olay kimligi/durum gecisiyle
+  tekrarlar engellenmeli ve guvenli yeniden deneme tasarlanmali.
+- OneSignal gonderim anahtari yalniz sunucuda saklanmali.
+- Salt QR adresi erisim yetkisi degildir; gerekiyorsa ogretmen girisi eklenmeli.
+- Tek cihaz tum koridorlarin olcumunu yapamaz; fiziksel yerlestirme ile bolge
+  kimligi birebir eslestirilmeli.
+
+Kaynak: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages

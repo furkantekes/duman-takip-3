@@ -1,0 +1,24 @@
+TEST KAPSAMI - v0.2
+==================
+Yapilanlar:
+- JavaScript dosyalarinin Node.js sozdizimi kontrolleri.
+- Chromium DOM test ortaminda belirsiz baslangic durumu, bolge secimi,
+  bilinmeyen bolgenin reddedilmesi, demo alarm ve baglanti kaybi dugmeleri.
+- 390 piksel mobil genislikte yatay tasma kontrolu ve ekran incelemesi.
+- Uretilen QR PNG'sinin QR cozumleyiciyle okunmasi; tam URL ve bolge parametresi
+  dogrulandi. Test adresi sadece test icindi; ZIP'e hazir ornek QR konulmadi.
+- Gecersiz GitHub depo adresinin reddi ve bolge degisince eski QR'nin gizlenmesi.
+- OneSignal SDK TAKLIDI ile iki adimli izin dugmesi, kullanici dokunusu,
+  abonelik acma/kapama ve GitHub Pages alt dizin worker yolu kontrolu.
+
+Yapilmayanlar / sinirlar:
+- Ortam tarayicisi yerel dosya/HTTP navigasyonunu engelledigi icin HTML/CSS/JS
+  test ortaminda bellege yuklendi. Bu testler gercek HTTPS yayin testi degildir.
+- Gercek OneSignal SDK'si ve kullanicinin hesabi ile uctan uca test yapilmadi.
+- Fiziksel iPhone'da izin penceresi veya kilit ekrani teslimi test edilmedi.
+- Gercek ag uzerinde service worker/PWA onbellek guncellemesi test edilmedi.
+- Sensor, merkezi veri sunucusu ve otomatik bildirim gonderimi bu pakette yok.
+
+Yayin sonrasinda kendi telefonunuzla QR okumayi, ana ekrana eklemeyi,
+OneSignal test bildirimini, dogru koridora yonlenmeyi ve abonelik kapatmayi
+ayri ayri dogrulayin. Can guvenligi amaciyla kullanmayin.

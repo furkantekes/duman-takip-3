@@ -1,0 +1,81 @@
+IPHONE'A GERCEK TEST BILDIRIMI - ONESIGNAL
+========================================
+
+Once BASLA.txt ile v0.2'yi ayni HTTPS GitHub Pages adresinizde yayinlayin.
+Bu kurulum icin ucretli Apple Developer uyeligi gerekmez.
+OneSignal Free planini secin. 21 Aralik 2026'da kontrol edilen fiyat sayfasinda
+Free web push limiti GONDERIM BASINA en fazla 10.000 abonedir. Kayit sirasinda
+plan ve kosullari yeniden kontrol edin. Diger kanallarin limitleri farklidir.
+Bu, daha sonra kurulacak sunucunun da sinirsiz ve ucretsiz olacagi sozu degildir.
+
+A. ONESIGNAL KURULUMU
+1. https://onesignal.com adresinde kendi hesabinizi acin. Free planda kalin.
+2. Duman Takip adinda bir app olusturun ve Web kanalini secin.
+3. Settings > Push & in-app setup > Web bolumunde Custom Code secin.
+   Typical Site DEGIL: bu paket ayarlari koddan yapiyor.
+4. Site adi Duman Takip; Site URL sizin gercek HTTPS alan adiniz olsun.
+   Ornek origin: https://KULLANICI.github.io
+   Projenin acilis adresi https://KULLANICI.github.io/duman-takip/ olabilir.
+   github.com uzerindeki depo adresini kullanmayin.
+5. Kurulumu kaydedin. Otomatik izin penceresi eklemeyin; uygulamada dugme var.
+6. Settings > Keys & IDs icinden OneSignal App ID'yi alin.
+   Bu, xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx bicimli PUBLIC kimliktir.
+   REST API Key, App API Key veya Organization API Key DEGILDIR.
+   Gizli anahtarlari kimseye gondermeyin, JavaScript'e veya GitHub'a koymayin.
+
+B. TEK AYARI DEGISTIRIN
+ayarlar.js dosyasindaki su satirin tirnaklari arasina kendi App ID'nizi yazin:
+
+  oneSignalAppId: "",
+
+Dosyayi kaydedip ayni GitHub deposuna yukleyin.
+Uygulama adresinin sonuna push/onesignal/OneSignalSDKWorker.js ekleyip acin.
+importScripts(...) satirini gormelisiniz; 404 olmamali.
+Paket GitHub Pages'in /depo-adi/ yolunu kendisi hesaplar.
+OneSignal panelinin verdigi ikinci bir SDK kodunu index.html'ye eklemeyin;
+pakette zaten entegrasyon bulunuyor. Iki defa OneSignal.init calistirmayin.
+Uygulamanin sw.js dosyasi ile OneSignal worker dosyasi ayri kapsamda calisir.
+Aboneler kaydolduktan sonra push klasorunun yolunu degistirmeyin.
+
+C. IPHONE'DA ABONE OLUN
+1. iOS 16.4 veya uzerini kullanin; gizli taramayi kullanmayin.
+2. Sayfayi Safari'de acin: Paylas > Ana Ekrana Ekle > Ekle.
+   Gorunuyorsa 'Web Uygulamasi Olarak Ac' secenegi acik kalsin.
+3. Ana ekrandaki Duman Takip simgesini acin.
+4. 'Bildirim kurulumunu baslat' dugmesine dokunun.
+5. Hazir olunca AYRICA 'Bildirim izni ver' dugmesine dokunun. Sistem sorarsa
+   izin verin. Iki adim, iOS izninin dogrudan bir dokunusla istenmesini saglar.
+6. 'Abonelik acik' yazisini kontrol edin.
+7. Karttaki abonelik kimligi, panelde kendi test cihazinizi bulmanizi saglar.
+
+D. TESTI YALNIZ KENDI CIHAZINIZA GONDERIN
+OneSignal Audience > Subscriptions icinde kendi aboneliginizi bulun ve test
+aboneligi olarak isaretleyin. Yeni Push mesaji olusturup Send Test Message ile
+kendi test cihaziniza gonderin. Panel etiketleri surume gore farkli olabilir.
+
+Baslik: TEST - Duman Takip
+Mesaj: Bu bir bildirim denemesidir. Gercek duman algilanmadi.
+Launch URL: sizin uygulama adresiniz + ?bolge=kat-1
+
+Telefon kilitliyken de deneyin. Odak / Rahatsiz Etme ayarlari gorunurlugu
+etkileyebilir. Bildirime dokununca dogru bolge ekrani acilmali.
+Ilk testi tum okula gondermeyin. Abonelik kapatmayi da deneyin.
+
+BU KURULUMUN SINIRLARI
+- QR okumak bildirim izni vermez. Abone olmak istemeyen sadece ekrana bakar.
+- Abonelik okul geneli icindir. Koridor secimi bildirimleri filtrelemez.
+- Demo dugmeleri OneSignal'e veya diger telefonlara mesaj gondermez.
+- Sensorun otomatik gonderim yapmasi icin GUVENILIR SUNUCU gerekir.
+- Gonderim App API Key'i sadece sunucuda gizli saklanmali. Acik bir web
+  sayfasindan, herkesin kullanabilecegi push gonder dugmesi kurulmamalidir.
+- Push teslimi ve internet erisimi garanti degildir.
+- Okulda yayginlastirmadan once kurum onayi, gizlilik bilgilendirmesi ve
+  kullanici erisimini planlayin. Ucuncu taraf OneSignal abonelik verisini isler.
+
+RESMI KAYNAKLAR (21 Aralik 2026'da kontrol edildi)
+https://onesignal.com/pricing
+https://documentation.onesignal.com/docs/en/web-push-custom-code-setup
+https://documentation.onesignal.com/docs/en/web-push-for-ios
+https://documentation.onesignal.com/docs/en/onesignal-service-worker
+https://documentation.onesignal.com/docs/en/web-sdk-reference
+https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/

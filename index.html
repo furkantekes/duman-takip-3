@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142e35">
+  <meta name="description" content="Duman Takip: Sharp ve BME688 için cihaz gerektirmeyen arayüz demosu.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Duman Takip">
+  <title>Duman Takip · Demo</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #152f36; --muted: #526970; --paper: #f2f6f5; --line: #dce5e2;
+      --green: #09665b; --red: #af3036; --amber: #8b5719;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.5; }
+    button, summary { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; touch-action: manipulation; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #16749b; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1040px; margin: auto; padding: 28px 24px 44px;
+      padding-bottom: max(44px, env(safe-area-inset-bottom)); }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon { background: var(--ink); color: white; width: 46px; height: 46px;
+      border-radius: 15px; display: grid; place-items: center; flex: 0 0 auto; }
+    .brand-icon svg { width: 30px; height: 30px; }
+    h1 { font-size: 23px; margin: 0; letter-spacing: -.8px; }
+    .sub { font-size: 12px; color: var(--muted); margin: 1px 0 0; }
+    .version { font-size: 12px; border: 1px solid var(--line); padding: 6px 10px; border-radius: 99px; white-space: nowrap; }
+    .demo-banner { border: 1px solid #e9d4a7; background: #fff6e4; color: #674517;
+      padding: 13px 16px; border-radius: 12px; font-size: 13px; margin-bottom: 24px; }
+    .demo-banner strong { display: inline-block; margin-right: 8px; font-size: 12px; letter-spacing: 1px; }
+    .network { padding: 10px 14px; margin: -8px 0 18px; background: #e3edf4; border-radius: 10px; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+    .left, .right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 23px; }
+    .eyebrow { margin: 0 0 14px; text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; font-weight: 750; color: var(--muted); }
+    .hero { min-height: 253px; background: var(--ink); color: white; border: none; }
+    .hero .eyebrow { color: #c5d9d8; }
+    .status-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .status-top .eyebrow { margin-bottom: 0; }
+    .badge { font-size: 11px; padding: 4px 9px; background: #ffffff14; border: 1px solid #ffffff38; border-radius: 99px; white-space: nowrap; }
+    .status-mark { display: flex; align-items: center; gap: 11px; margin: 26px 0 8px; }
+    .dot { width: 12px; height: 12px; background: #b6c8cd; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 6px #ffffff0d; }
+    .hero h2 { margin: 0; font-size: 29px; line-height: 1.2; letter-spacing: -.8px; }
+    .hero p.description { color: #d0e0e0; font-size: 14px; margin: 12px 0 19px; max-width: 440px; }
+    .hero-footer { border-top: 1px solid #ffffff25; padding-top: 13px; font-size: 12px; color: #d0e0e0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+    .hero[data-state="normal"] { background: #124b45; }
+    .hero[data-state="normal"] .dot { background: #a9e3bc; }
+    .hero[data-state="alarm"] { background: #8c2831; }
+    .hero[data-state="alarm"] .dot { background: #ffd2a8; }
+    .hero[data-state="offline"] { background: #414c5a; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    h2.section-title { margin: 0; font-size: 17px; letter-spacing: -.3px; }
+    .section-meta { font-size: 11px; color: var(--muted); }
+    .hint { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+    .test-buttons { display: grid; gap: 10px; }
+    .test-btn { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: white;
+      text-align: left; padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      cursor: pointer; min-height: 49px; color: var(--ink); font-size: 14px; font-weight: 650; }
+    .test-btn:hover { background: #f4f8f7; }
+    .test-btn[aria-pressed="true"] { border-color: #54837c; background: #edf6f3; }
+    .test-btn.alarm-btn { background: #fff5f3; border-color: #eed1cc; color: #923139; }
+    .test-btn.alarm-btn[aria-pressed="true"] { background: #f8e2df; border-color: #af3036; }
+    .test-btn span.arrow { font-size: 19px; font-weight: 400; }
+    .reading { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 15px 0; border-bottom: 1px solid #edf1ef; }
+    .reading:first-of-type { padding-top: 0; }
+    .reading:last-of-type { border: none; }
+    .sensor-name { font-size: 13px; font-weight: 700; margin: 0; }
+    .sensor-label { font-size: 11px; color: var(--muted); margin: 3px 0 0; }
+    .value { font-size: 27px; font-weight: 650; letter-spacing: -1px; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+    .unit { font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+    .measurement-note { background: #f5f7f6; padding: 10px 12px; border-radius: 9px; font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+    .classification { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 18px; }
+    .classification h3 { font-size: 12px; margin: 0 0 7px; color: var(--muted); font-weight: 500; }
+    .classification strong { font-size: 15px; }
+    .classification p { font-size: 12px; color: var(--muted); margin: 5px 0 0; }
+    .events { list-style: none; padding: 0; margin: 0; }
+    .events li { display: flex; gap: 12px; font-size: 12px; padding: 10px 0; border-top: 1px solid #edf1ef; align-items: baseline; }
+    .events li:first-child { border-top: 0; }
+    .events time { color: var(--muted); font-variant-numeric: tabular-nums; flex: 0 0 auto; font-size: 11px; }
+    .events .event-text { overflow-wrap: anywhere; }
+    .alert { margin: 18px 0 0; border: 1px solid #e8b6b1; background: #fff3f1; border-radius: 12px; padding: 14px 15px; }
+    .alert strong { font-size: 13px; color: #923139; }
+    .alert p { font-size: 12px; margin: 5px 0 0; color: #75464a; }
+    .install { margin-top: 20px; padding: 17px 20px; background: #e8efed; border-radius: 14px; }
+    .install summary { font-size: 13px; font-weight: 650; cursor: pointer; }
+    .install p { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+    footer { margin-top: 22px; color: var(--muted); font-size: 11px; text-align: center; }
+    .noscript { background: #fff2dc; padding: 14px; border: 1px solid #efcc91; border-radius: 10px; }
+    @media (max-width: 720px) {
+      .wrap { padding: 20px 16px 30px; padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(30px, env(safe-area-inset-bottom)); }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .left, .right { gap: 16px; }
+      .card { padding: 20px; border-radius: 17px; }
+      header { margin-bottom: 18px; }
+      .demo-banner { margin-bottom: 18px; }
+      .hero { min-height: 233px; }
+      .hero h2 { font-size: 28px; }
+      h1 { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero { transition: background-color .2s ease; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 14c-5-5 5-6 0-11M20 14c-5-5 5-6 0-11M28 14c-5-5 5-6 0-11"/>
+            <rect x="8" y="20" width="24" height="14" rx="5"/>
+            <path d="M14 27h5m5 0h2"/>
+          </svg>
+        </div>
+        <div><h1>Duman Takip</h1><p class="sub">Algılama ve sınıflandırma projesi</p></div>
+      </div>
+      <span class="version">v0.1</span>
+    </header>
+
+    <div class="demo-banner"><strong>DEMO</strong> Gerçek cihaz bağlı değil. Bu ekran yalnızca arayüz testi içindir.</div>
+    <div id="network-note" class="network" hidden>Tarayıcı çevrimdışı görünüyor. Demo çalışabilir; bu, gerçek cihaz bağlantısını göstermez.</div>
+    <noscript><p class="noscript">Test düğmelerinin çalışması için tarayıcınızda JavaScript etkin olmalıdır.</p></noscript>
+
+    <main class="grid">
+      <div class="left">
+        <section id="hero" class="card hero" data-state="waiting" aria-labelledby="status-title">
+          <div class="status-top"><p class="eyebrow">Algılama durumu</p><span class="badge">Örnek senaryo</span></div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="status-mark"><span class="dot" aria-hidden="true"></span><h2 id="status-title">Senaryo seçin</h2></div>
+            <p id="status-description" class="description">Aşağıdaki düğmelerle normal, alarm ve bağlantı kaybı durumlarını deneyin.</p>
+          </div>
+          <div class="hero-footer"><span id="device-status">Cihaz bağlantısı: yok</span><span id="sample-time">Örnek zamanı: —</span></div>
+        </section>
+
+        <section class="card" aria-labelledby="test-title">
+          <div class="section-head"><h2 id="test-title" class="section-title">Uygulamayı deneyin</h2><span class="section-meta">Devre gerektirmez</span></div>
+          <p class="hint">Bir düğmeye basın. Durum kartı ve örnek değerler değişsin.</p>
+          <div class="test-buttons">
+            <button type="button" class="test-btn" id="normal-btn" data-scenario="normal" aria-pressed="false"><span>Normal durum</span><span class="arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="test-btn alarm-btn" id="alarm-btn" data-scenario="alarm" aria-pressed="false"><span>Dumanı simüle et</span><span class="arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="test-btn" id="offline-btn" data-scenario="offline" aria-pressed="false"><span>Bağlantıyı kes</span><span class="arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <div id="alarm-alert" class="alert" role="alert" hidden>
+            <strong>Duman uyarısı — yalnızca demo</strong>
+            <p>Bu, uygulama içindeki bir uyarıdır. Telefona push bildirimi gönderilmedi; gerçek bir algılama yapılmadı.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="right">
+        <section class="card" aria-labelledby="sensors-title">
+          <div class="section-head"><h2 id="sensors-title" class="section-title">Sensör verileri</h2><span class="section-meta">Tamamen kurgusal</span></div>
+          <div class="reading">
+            <div><p class="sensor-name">Sharp GP2Y1010AU0F</p><p class="sensor-label">Analog giriş · örnek değer</p></div>
+            <div class="value"><span id="sharp-value">—</span> <span class="unit">mV</span></div>
+          </div>
+          <div class="reading">
+            <div><p class="sensor-name">Bosch BME688</p><p class="sensor-label">Gaz direnci · örnek değer</p></div>
+            <div class="value"><span id="bme-value">—</span> <span class="unit">kΩ</span></div>
+          </div>
+          <p id="measurement-note" class="measurement-note">Bir senaryo seçilene kadar değer gösterilmez.</p>
+          <div class="classification">
+            <h3>Duman türü</h3>
+            <strong>Henüz sınıflandırılmadı</strong>
+            <p>Bu sürümde sınıflandırma modeli yok. Tür tahmini veya güven skoru üretilmez.</p>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="events-title">
+          <div class="section-head"><h2 id="events-title" class="section-title">Deneme geçmişi</h2><span class="section-meta">Bu oturum · son 6 olay</span></div>
+          <ol id="events" class="events" aria-label="Son deneme olayları"></ol>
+        </section>
+      </div>
+    </main>
+
+    <details class="install">
+      <summary>iPhone'da ana ekrana ekleme</summary>
+      <p>Önce dosyaları BASLA.txt içindeki adımlarla yayımlayın. Yayımlanan adresi Safari'de açın; Paylaş → Ana Ekrana Ekle → Ekle yolunu izleyin. “Web Uygulaması Olarak Aç” seçeneği görünüyorsa açık bırakın.</p>
+      <p id="install-mode"></p>
+    </details>
+    <footer>Gerçek sensör bağlantısı ve uzaktan bildirim bu sürümde yoktur.<br>Bu prototip bir yangın alarmı değildir; can güvenliği amacıyla kullanılamaz.</footer>
+  </div>
+
+  <script>
+  "use strict";
+
+  // Yalnızca arayüz testi için sabit, kurgusal örnekler.
+  // Bu değerler eşik, kalibrasyon veya sınıflandırma kuralı değildir.
+  const scenarios = Object.freeze({
+    normal: {
+      title: "Normal senaryo",
+      description: "Demo durum: duman algılanmadı. Bu ifade gerçek ortamı değerlendirmez.",
+      sharp: 520, bme: 120.0,
+      event: "Normal durum simüle edildi."
+    },
+    alarm: {
+      title: "Duman uyarısı",
+      description: "Demo alarm senaryosu etkin. Duman türü bilinmiyor; gerçek ölçüm yapılmadı.",
+      sharp: 1850, bme: 36.4,
+      event: "Duman uyarısı simüle edildi."
+    },
+    offline: {
+      title: "Veri alınamıyor",
+      description: "Bağlantı kaybı simülasyonu. Eski ölçümler güncelmiş gibi gösterilmiyor.",
+      sharp: null, bme: null,
+      event: "Bağlantı kaybı simüle edildi."
+    }
+  });
+
+  const byId = (id) => document.getElementById(id);
+  const clock = new Intl.DateTimeFormat("tr-TR", {hour: "2-digit", minute: "2-digit", second: "2-digit"});
+  const numbers = new Intl.NumberFormat("tr-TR", {maximumFractionDigits: 1});
+  let lastSample = null;
+
+  function addEvent(message, date = new Date()) {
+    const row = document.createElement("li");
+    const time = document.createElement("time");
+    time.dateTime = date.toISOString();
+    time.textContent = clock.format(date);
+    const text = document.createElement("span");
+    text.className = "event-text";
+    text.textContent = message;
+    row.append(time, text);
+    byId("events").prepend(row);
+    while (byId("events").children.length > 6) {
+      byId("events").lastElementChild.remove();
+    }
+  }
+
+  function selectScenario(name) {
+    const next = scenarios[name];
+    if (!next) return;
+    const now = new Date();
+    const disconnected = name === "offline";
+    if (!disconnected) lastSample = now;
+    byId("hero").dataset.state = name;
+    byId("status-title").textContent = next.title;
+    byId("status-description").textContent = next.description;
+    byId("device-status").textContent = disconnected ? "Bağlantı kaybı: demo" : "Veri kaynağı: demo";
+    byId("sample-time").textContent = lastSample
+      ? `${disconnected ? "Son örnek (güncel değil)" : "Örnek zamanı"}: ${clock.format(lastSample)}`
+      : "Örnek zamanı: —";
+    byId("sharp-value").textContent = next.sharp === null ? "—" : numbers.format(next.sharp);
+    byId("bme-value").textContent = next.bme === null ? "—" : numbers.format(next.bme);
+    byId("measurement-note").textContent = disconnected
+      ? "Ölçümler gizlendi. Bağlantı yokken ortam hakkında karar verilmez."
+      : "Sayılar yalnızca ekranı denemek için seçilmiştir. Kalibrasyon veya alarm eşiği değildir.";
+    byId("alarm-alert").hidden = name !== "alarm";
+    document.querySelectorAll("[data-scenario]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.scenario === name));
+    });
+    addEvent(next.event, now);
+  }
+
+  document.querySelectorAll("[data-scenario]").forEach((button) => {
+    button.addEventListener("click", () => selectScenario(button.dataset.scenario));
+  });
+
+  function showNetworkState() {
+    byId("network-note").hidden = navigator.onLine !== false;
+  }
+  window.addEventListener("online", showNetworkState);
+  window.addEventListener("offline", showNetworkState);
+  showNetworkState();
+  addEvent("Demo açıldı. Gerçek cihaz bağlı değil.");
+
+  const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  byId("install-mode").textContent = location.protocol === "file:"
+    ? "Şu anda bilgisayarınızdaki dosyayı açtınız. iPhone'a eklemek için yayımlanan web adresini kullanın."
+    : standalone
+      ? "Bu ekran ana ekrana eklenmiş uygulama olarak açıldı."
+      : "Bu sürüm telefonun kilit ekranına bildirim göndermez.";
+
+  // Sadece arayüz dosyaları önbelleğe alınır; sensör verisi saklanmaz.
+  // Yeniden açılışta eski alarm/normal durumu yüklenmez; senaryo seçimi beklenir.
+  if ("serviceWorker" in navigator &&
+      (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        byId("install-mode").textContent += " Çevrimdışı önbellek etkinleştirilemedi; internet bağlantısıyla kullanın.";
+      });
+    });
+  }
+  </script>
+</body>
+</html>
