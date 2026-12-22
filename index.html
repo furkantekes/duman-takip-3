@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Duman Takip">
-  <title>Duman Takip · Demo</title>
+  <title>Duman Takip</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -110,7 +110,22 @@
     @media (prefers-reduced-motion: no-preference) {
       .hero { transition: background-color .2s ease; }
     }
-  </style>
+  
+nav {display:flex;gap:18px;flex-wrap:wrap;margin:0 0 20px;font-size:13px}
+a {color:var(--green);text-underline-offset:3px}
+select,input {font:inherit;width:100%;padding:12px;border:1px solid #b9cbc6;border-radius:10px;background:white;color:var(--ink);min-height:46px}
+label {display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+.zone-box {margin-bottom:20px;padding:18px 22px}.zone-box label {margin-top:0}
+button:disabled {opacity:.55;cursor:not-allowed}.small {font-size:12px;color:var(--muted)}
+#push-state {font-size:14px;font-weight:700}.sub-id {font-size:11px;overflow-wrap:anywhere}
+#demo-tools summary {cursor:pointer;font-size:15px;font-weight:700;margin-bottom:12px}
+#qr-canvas {width:min(100%,300px);height:auto;display:block;margin:16px auto;image-rendering:pixelated}
+.qr-layout {display:grid;grid-template-columns:1fr 1fr;gap:20px}.qr-card {text-align:center}
+.qr-card h2 {font-size:25px}.qr-actions {display:grid;gap:10px;margin-top:20px}
+#qr-url {font-size:11px;overflow-wrap:anywhere}.qr-error {font-size:13px;color:#923139}
+@media(max-width:720px){.qr-layout{grid-template-columns:1fr}}
+@media print {body{background:white}.no-print,header,footer,nav{display:none!important}.wrap{padding:0}.qr-layout{display:block}.qr-card{border:2px solid #152f36;margin:1cm;padding:30px;break-inside:avoid}#qr-canvas{width:8cm}#qr-url{font-size:12px}}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -125,27 +140,34 @@
         </div>
         <div><h1>Duman Takip</h1><p class="sub">Algılama ve sınıflandırma projesi</p></div>
       </div>
-      <span class="version">v0.1</span>
+      <span class="version">v0.2</span>
     </header>
 
-    <div class="demo-banner"><strong>DEMO</strong> Gerçek cihaz bağlı değil. Bu ekran yalnızca arayüz testi içindir.</div>
+<nav><a href="./qr.html">QR kod oluştur</a><a href="#bildirimler">Bildirim ayarları</a></nav>
+<section class="card zone-box"><label for="zone-select">Görüntülenen bölge</label><select id="zone-select"></select><p class="small" id="zone-note">QR kod yalnızca bölgeyi seçer. Ölçüm için o bölgede sensör gerekir.</p></section>
+    <div class="demo-banner" id="mode-note"><strong>PROTOTİP</strong> Gerçek sensör verisi henüz bağlı değil. Ortam hakkında karar verilemez.</div>
     <div id="network-note" class="network" hidden>Tarayıcı çevrimdışı görünüyor. Demo çalışabilir; bu, gerçek cihaz bağlantısını göstermez.</div>
     <noscript><p class="noscript">Test düğmelerinin çalışması için tarayıcınızda JavaScript etkin olmalıdır.</p></noscript>
 
     <main class="grid">
       <div class="left">
         <section id="hero" class="card hero" data-state="waiting" aria-labelledby="status-title">
-          <div class="status-top"><p class="eyebrow">Algılama durumu</p><span class="badge">Örnek senaryo</span></div>
+          <div class="status-top"><p class="eyebrow" id="zone-title">Algılama durumu</p><span class="badge" id="source-badge">Veri yok</span></div>
           <div aria-live="polite" aria-atomic="true">
-            <div class="status-mark"><span class="dot" aria-hidden="true"></span><h2 id="status-title">Senaryo seçin</h2></div>
-            <p id="status-description" class="description">Aşağıdaki düğmelerle normal, alarm ve bağlantı kaybı durumlarını deneyin.</p>
+            <div class="status-mark"><span class="dot" aria-hidden="true"></span><h2 id="status-title">Veri bağlantısı kurulmadı</h2></div>
+            <p id="status-description" class="description">Bu bölge için henüz güncel ölçüm yok. Duman var veya yok denemez.</p>
           </div>
           <div class="hero-footer"><span id="device-status">Cihaz bağlantısı: yok</span><span id="sample-time">Örnek zamanı: —</span></div>
         </section>
 
-        <section class="card" aria-labelledby="test-title">
+        <section class="card" id="bildirimler"><div class="section-head"><h2 class="section-title">Telefon bildirimleri</h2><span class="section-meta">Okul geneli</span></div>
+<p class="hint">QR kodu okutmak bildirim izni vermez. iPhone'da ana ekrana ekleyip simgeden açtıktan sonra abone olun.</p>
+<p id="push-state" role="status">Kurulum kontrol ediliyor</p><p id="push-hint" class="small"></p>
+<div class="test-buttons"><button class="test-btn" id="push-enable" type="button" disabled>Bildirimleri aç</button><button class="test-btn" id="push-disable" type="button" hidden>Bildirimleri kapat</button></div>
+<p class="small">Bu pilotta abonelik okul genelidir; koridor seçimi bildirimleri filtrelemez. Hizmeti başlattığınızda OneSignal'a bağlanılır ve tarayıcı aboneliği işlenir. Ad veya telefon numarası istenmez.</p><p id="push-subscription" class="sub-id"></p></section>
+<details class="card" id="demo-tools"><summary>Geliştirici demosu — gerçek ölçüm değil</summary>
           <div class="section-head"><h2 id="test-title" class="section-title">Uygulamayı deneyin</h2><span class="section-meta">Devre gerektirmez</span></div>
-          <p class="hint">Bir düğmeye basın. Durum kartı ve örnek değerler değişsin.</p>
+          <p class="hint">Düğmeler yalnızca bu ekranı değiştirir. Başka telefonlara veri veya bildirim göndermez.</p>
           <div class="test-buttons">
             <button type="button" class="test-btn" id="normal-btn" data-scenario="normal" aria-pressed="false"><span>Normal durum</span><span class="arrow" aria-hidden="true">↗</span></button>
             <button type="button" class="test-btn alarm-btn" id="alarm-btn" data-scenario="alarm" aria-pressed="false"><span>Dumanı simüle et</span><span class="arrow" aria-hidden="true">↗</span></button>
@@ -155,7 +177,7 @@
             <strong>Duman uyarısı — yalnızca demo</strong>
             <p>Bu, uygulama içindeki bir uyarıdır. Telefona push bildirimi gönderilmedi; gerçek bir algılama yapılmadı.</p>
           </div>
-        </section>
+        </details>
       </div>
 
       <div class="right">
@@ -188,9 +210,10 @@
       <p>Önce dosyaları BASLA.txt içindeki adımlarla yayımlayın. Yayımlanan adresi Safari'de açın; Paylaş → Ana Ekrana Ekle → Ekle yolunu izleyin. “Web Uygulaması Olarak Aç” seçeneği görünüyorsa açık bırakın.</p>
       <p id="install-mode"></p>
     </details>
-    <footer>Gerçek sensör bağlantısı ve uzaktan bildirim bu sürümde yoktur.<br>Bu prototip bir yangın alarmı değildir; can güvenliği amacıyla kullanılamaz.</footer>
+    <footer>Gerçek sensör bağlantısı ve otomatik alarm gönderimi henüz yoktur.<br>Bu prototip bir yangın alarmı değildir; can güvenliği amacıyla kullanılamaz.</footer>
   </div>
 
+  <script src="./ayarlar.js"></script>
   <script>
   "use strict";
 
@@ -239,12 +262,14 @@
 
   function selectScenario(name) {
     const next = scenarios[name];
+    byId("mode-note").textContent = "DEMO - Gerçek ölçüm değil. Başka telefonlara veri veya bildirim gönderilmez.";
+    byId("source-badge").textContent = "Yerel demo";
     if (!next) return;
     const now = new Date();
     const disconnected = name === "offline";
     if (!disconnected) lastSample = now;
     byId("hero").dataset.state = name;
-    byId("status-title").textContent = next.title;
+    byId("status-title").textContent = next.title + " - DEMO";
     byId("status-description").textContent = next.description;
     byId("device-status").textContent = disconnected ? "Bağlantı kaybı: demo" : "Veri kaynağı: demo";
     byId("sample-time").textContent = lastSample
@@ -280,7 +305,7 @@
     ? "Şu anda bilgisayarınızdaki dosyayı açtınız. iPhone'a eklemek için yayımlanan web adresini kullanın."
     : standalone
       ? "Bu ekran ana ekrana eklenmiş uygulama olarak açıldı."
-      : "Bu sürüm telefonun kilit ekranına bildirim göndermez.";
+      : "Bildirim için iOS 16.4 veya üzeri gerekir. Önce ana ekrana ekleyin, sonra simgeden açıp bildirim izni verin.";
 
   // Sadece arayüz dosyaları önbelleğe alınır; sensör verisi saklanmaz.
   // Yeniden açılışta eski alarm/normal durumu yüklenmez; senaryo seçimi beklenir.
@@ -293,5 +318,10 @@
     });
   }
   </script>
+<script src="./bolge.js"></script>
+<script src="./bildirim.js"></script>
 </body>
 </html>
+
+
+
